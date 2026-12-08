@@ -1,11 +1,5 @@
 <div align="center">
 
-### `~/rafi $ ./contributions.sh`
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=shafinahshan-beep&bg_color=0d1117&color=3fb950&line=3fb950&point=e6edf3&area=true&area_color=3fb950&hide_border=true&custom_title=Contributions%20in%20the%20last%20year&title_color=e6edf3" width="100%" alt="contribution graph"/>
-
-<br/><br/>
-
 ### `~/rafi $ whoami`
 
 <img src="./assets/portrait.svg" width="46%" alt="portrait"/>
@@ -14,7 +8,7 @@
 
 <br/><br/>
 
-### `~/rafi $ ./snake --eat contributions`
+### `~/rafi $ ./contributions.sh --snake`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shafinahshan-beep/shafinahshan-beep/output/github-snake-dark.svg"/>
