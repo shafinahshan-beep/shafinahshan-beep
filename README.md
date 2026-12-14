@@ -4,7 +4,7 @@
 
 <img src="./assets/portrait.svg" width="46%" alt="portrait"/>
 &nbsp;
-<img src="./assets/about.svg" width="52%" alt="about me"/>
+<img src="./assets/about.svg?v=2" width="52%" alt="about me"/>
 
 <br/><br/>
 
