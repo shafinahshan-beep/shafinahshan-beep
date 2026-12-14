@@ -76,8 +76,8 @@
     <text x="48" y="47" text-anchor="middle" class="mono small">to work</text>
 
     <rect x="106" width="96" height="62" rx="6" fill="#161b22" stroke="#30363d"/>
-    <text x="154" y="30" text-anchor="middle" class="sans big">85</text>
-    <text x="154" y="47" text-anchor="middle" class="mono small">contributions / yr</text>
+    <text x="154" y="30" text-anchor="middle" class="sans big">3+</text>
+    <text x="154" y="47" text-anchor="middle" class="mono small">projects built</text>
 
     <rect x="212" width="96" height="62" rx="6" fill="#161b22" stroke="#30363d"/>
     <text x="260" y="30" text-anchor="middle" class="sans big">TS</text>
