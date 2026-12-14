@@ -20,7 +20,7 @@
 
 ### `~/rafi $ ./stats.sh`
 
-<img src="https://streak-stats.demolab.com?user=shafinahshan-beep&theme=dark&background=0D1117&border=30363D&ring=3FB950&fire=3FB950&currStreakLabel=3FB950&hide_border=true" alt="GitHub streak"/>
+<img src="https://streak-stats.demolab.com?user=shafinahshan-beep&v=20261215&theme=dark&background=0D1117&border=30363D&ring=3FB950&fire=3FB950&currStreakLabel=3FB950&hide_border=true" alt="GitHub streak"/>
 
 <br/><br/>
 
