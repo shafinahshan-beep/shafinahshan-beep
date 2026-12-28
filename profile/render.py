@@ -171,7 +171,7 @@ def hero(s):
               f'<path transform="translate({x-6:.1f} {y-6:.1f}) scale(.5)" d="{ICONS[k]["path"]}" fill="{TEXT}"/></g>')
     c.add("</g>")
     X = 330
-    c.add(c.text(X, 62, "~/rafi $ whoami", size=12.5, fill=MUTE))
+    c.add(c.text(X, 62, "Hello, I'm", size=12.5, fill=MUTE))
     c.add(c.text(X - 2, 108, "Rafi", "d7", 44))
     lines = ["Backend developer", "CSE student at CUET", "Founder of Turvonex"]
     if STATIC:
@@ -193,31 +193,16 @@ def hero(s):
     c.save()
 
 
-def about():
-    rows = [("/about", '{ "does": "APIs, queues, infra" }'),
-            ("/building", '{ "project": "BackStack" }'),
-            ("/org", '{ "founder_of": "Turvonex" }'),
-            ("/learning", '{ "studying": "CSE", "at": "CUET" }'),
-            ("/status", '{ "open_to_work": true }')]
-    c = Card("02-about", 284, "About Rafi: builds APIs, queues and infrastructure, is building BackStack, studies CSE at CUET, open to work.", w=HALF)
-    c.css.append("@keyframes a{from{opacity:0}to{opacity:1}}.a{animation:a .25s both}")
-    for i, (p, j) in enumerate(rows):
-        y, t = 38 + 50.5 * i, .5 + i * 1.3
-        c.add(f'<g class="a" style="animation-delay:{t}s">', c.text(26, y, "GET", "m6", 12.5, AMBER), c.text(64, y, p, "m6", 12.5), "</g>")
-        c.add(f'<g class="a" style="animation-delay:{t+.6}s">', c.text(396, y, "200", size=12, fill=GREEN, anchor="end"), c.text(64, y + 20, j, size=12, fill=MUTE), "</g>")
-    c.save()
-
-
 def stack():
-    c = Card("03-stack", 284, "Stack: " + ", ".join(v["name"] for v in ICONS.values()), w=HALF)
+    c = Card("03-stack", 104, "Stack: " + ", ".join(v["name"] for v in ICONS.values()))
     c.css.append("@keyframes k{0%,14%,100%{transform:none}5%,8%{transform:translateY(4px)}}.k{animation:k 7s infinite}")
-    step = (HALF - 40) / 4
+    step = (W - 24) / len(ICONS)
     for i, v in enumerate(ICONS.values()):
-        x, y = 20 + step * (i % 4) + step / 2 - 19, 26 + 85 * (i // 4)
-        c.add(f'<rect x="{x:.1f}" y="{y+5}" width="38" height="38" rx="8" fill="#1B3528"/>'
-              f'<g class="k" style="animation-delay:{.8+i*.25:.2f}s"><rect x="{x:.1f}" y="{y}" width="38" height="38" rx="8" fill="#2A5040"/>'
-              f'<path transform="translate({x+11:.1f} {y+11}) scale(.667)" d="{v["path"]}" fill="{TEXT}"/></g>',
-              c.text(x + 19, y + 64, v["name"], size=11.5, fill=MUTE, anchor="middle"))
+        x, y = 12 + step * i + step / 2 - 18, 20
+        c.add(f'<rect x="{x:.1f}" y="{y+5}" width="36" height="36" rx="8" fill="#1B3528"/>'
+              f'<g class="k" style="animation-delay:{.8+i*.2:.2f}s"><rect x="{x:.1f}" y="{y}" width="36" height="36" rx="8" fill="#2A5040"/>'
+              f'<path transform="translate({x+10:.1f} {y+10}) scale(.667)" d="{v["path"]}" fill="{TEXT}"/></g>',
+              c.text(x + 18, y + 63, v["name"], size=9.8, fill=MUTE, anchor="middle"))
     c.save()
 
 
@@ -379,6 +364,6 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     data = load()
     s = {**data, **summary(data["days"])}
-    hero(s); about(); stack(); skyline(s); requests(s); languages(s); projects(); org(); links()
+    hero(s); stack(); skyline(s); requests(s); languages(s); projects(); org(); links()
     for p in sorted(OUT.glob("*.svg")):
         print(p.name, f"{p.stat().st_size/1024:.0f} KB")

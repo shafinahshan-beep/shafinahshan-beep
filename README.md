@@ -1,7 +1,14 @@
 <div align="center">
 
 <img src="./profile/cards/01-hero.svg" width="100%" alt="Rafi, backend developer and CSE student at CUET"/>
-<img src="./profile/cards/02-about.svg" width="49.9%" alt="I work on APIs, queues and infrastructure. Building BackStack. Open to work."/><img src="./profile/cards/03-stack.svg" width="49.9%" alt="TypeScript, Node.js, Express, PostgreSQL, Redis, Docker, RabbitMQ, Python, Next.js, React, MongoDB, Tailwind"/>
+
+### `~/rafi $ whoami`
+
+<img src="./assets/portrait.svg" width="46%" alt="Rafi in block letters: backend, AI, building in public"/>
+&nbsp;
+<img src="./assets/about.svg?v=2" width="52%" alt="About Rafi: CSE student at CUET, open to work, building dev-community platforms, APIs and LLM tooling"/>
+
+<img src="./profile/cards/03-stack.svg" width="100%" alt="TypeScript, Node.js, Express, PostgreSQL, Redis, Docker, RabbitMQ, Python, Next.js, React, MongoDB, Tailwind"/>
 <a href="https://github.com/shafinahshan-beep/LearningEngine-V1-"><img src="./profile/cards/07-learning-engine.svg" width="100%" alt="Learning Engine: turns long YouTube tutorials into courses of short lessons"/></a>
 <a href="https://github.com/Turvonex"><img src="./profile/cards/13-turvonex.svg" width="100%" alt="Turvonex, the organization I founded: backend systems, API architecture and developer tools"/></a>
 <a href="https://github.com/Turvonex/BackStack"><img src="./profile/cards/08-backstack.svg" width="49.9%" alt="BackStack: a community for backend developers, in development"/></a><a href="https://github.com/shafinahshan-beep/CUET-grading-app-index-html-"><img src="./profile/cards/09-cuet-grading.svg" width="49.9%" alt="CUET grading: a grade tool built for CUET students"/></a>
