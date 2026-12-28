@@ -188,7 +188,7 @@ def hero(s):
         c.css.append("@media(prefers-reduced-motion:reduce){[clip-path='url(#t0)']{clip-path:none}}")
     c.add(c.text(X, 256, "Dhaka, Bangladesh. Open to work.", size=15, fill=MUTE))
     c.add(f'<path d="M{X} 286H820" stroke="{LINE}"/>')
-    for x, v, l in [(X, s["total"], "contributions"), (X + 142, s["current"], "day streak"), (X + 284, s["peak"], "best day")]:
+    for x, v, l in [(X, s["total"], "contributions"), (X + 160, s["current"], "day streak"), (X + 300, s["peak"], "best day")]:
         c.add(c.text(x, 330, str(v), "d7", 30, AMBER if l == "day streak" else TEXT), c.text(x, 354, l, size=14, fill=MUTE))
     c.save()
 
