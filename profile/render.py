@@ -125,7 +125,7 @@ class Card:
         css += still if STATIC else f"@media(prefers-reduced-motion:reduce){{{still}}}"
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-GAP} {-GAP} {self.w+2*GAP} {self.h+2*GAP}" width="{self.w+2*GAP}" height="{self.h+2*GAP}" '
                f'role="img" aria-label="{escape(self.label)}"><title>{escape(self.label)}</title><style>{css}</style>'
-               f'<rect x=".5" y=".5" width="{self.w-1}" height="{self.h-1}" rx="14" fill="{self.bg}" stroke="{LINE}"/>'
+               f'<rect x=".5" y=".5" width="{self.w-1}" height="{self.h-1}" rx="{min(14, self.h // 4)}" fill="{self.bg}" stroke="{LINE}"/>'
                + "".join(self.body) + "</svg>")
         (OUT / f"{self.name}.svg").write_text(svg)
 
@@ -341,14 +341,10 @@ def projects():
     pipeline("07-learning-engine", "Learning Engine", "Turns long YouTube tutorials into courses of short lessons.",
              ["Video", "Transcript", "Plan", "Write", "Course"], "TypeScript, Express, MongoDB, Redis, BullMQ, React",
              "Learning Engine: turns long YouTube tutorials into courses of short lessons.")
-    pipeline("08-backstack", "BackStack", "Learn backend by building a real server, then test it from your own terminal.",
+    pipeline("backstack", "BackStack", "Learn backend by building a real server, then test it from your own terminal.",
              ["Lesson", "Your server", "Run checks", "Fix", "Pass"], "TypeScript, Next.js, Express, PostgreSQL, Drizzle",
              "BackStack: learn backend by building a real server, then test it from your own terminal. In development.",
              status="In development", back=(3, 2))
-    c = Card("09-cuet-grading", 78, "CUET grading: a grade tool built for CUET students. JavaScript.")
-    c.add(c.text(26, 35, "CUET grading", "d7", 15), c.text(26, 57, "A grade tool built for CUET students.", size=12.5, fill=MUTE),
-          c.text(824, 45, "JavaScript", size=12, fill=GREEN, anchor="end"))
-    c.save()
 
 
 def org():
@@ -374,10 +370,22 @@ def links():
         c.save()
 
 
+def buttons():
+    """Small boxes that sit under a project card."""
+    for f, t, w, live in [("btn-repo", "Repo", 74, False), ("btn-live", "Live site", 118, True)]:
+        c = Card(f, 30, t, w=w, bg="#183026")
+        x = 26 if live else w / 2
+        if live:
+            c.css.append("@keyframes o{50%{opacity:.3}}.o{animation:o 1.6s infinite}")
+            c.add(f'<circle class="o" cx="16" cy="15" r="3.5" fill="{GREEN}"/>')
+        c.add(c.text(x, 19.5, t, "m6", 12, anchor="start" if live else "middle"))
+        c.save()
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     data = load()
     s = {**data, **summary(data["days"])}
-    hero(s); stack(); skyline(s); requests(s); languages(s); projects(); org(); links()
+    hero(s); stack(); skyline(s); requests(s); languages(s); projects(); org(); links(); buttons()
     for p in sorted(OUT.glob("*.svg")):
         print(p.name, f"{p.stat().st_size/1024:.0f} KB")
