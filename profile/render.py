@@ -354,7 +354,7 @@ def projects():
 
 def org():
     c = Card("13-turvonex", 164, "Turvonex, the organization I founded: backend systems, API architecture and developer tools.", bg=BG)
-    c.add(c.text(26, 66, "Turvonex", "d7", 18), c.text(26, 90, "The organization I founded, based in Dhaka.", size=12.5, fill=MUTE),
+    c.add(c.text(26, 66, "Turvonex", "d7", 18), c.text(26, 90, "My organization, based in Dhaka.", size=12.5, fill=MUTE),
           c.text(26, 113, "Now building BackStack", size=12, fill=AMBER))
     hx, hy = 452, 82
     for i, t in enumerate(["Backend systems", "API architecture", "Developer tools"]):
