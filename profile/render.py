@@ -196,23 +196,24 @@ def hero(s):
 def about():
     rows = [("/about", '{ "does": "APIs, queues, infra" }'),
             ("/building", '{ "project": "BackStack" }'),
+            ("/org", '{ "founder_of": "Turvonex" }'),
             ("/learning", '{ "studying": "CSE", "at": "CUET" }'),
             ("/status", '{ "open_to_work": true }')]
-    c = Card("02-about", 236, "About Rafi: builds APIs, queues and infrastructure, is building BackStack, studies CSE at CUET, open to work.", w=HALF)
+    c = Card("02-about", 284, "About Rafi: builds APIs, queues and infrastructure, is building BackStack, studies CSE at CUET, open to work.", w=HALF)
     c.css.append("@keyframes a{from{opacity:0}to{opacity:1}}.a{animation:a .25s both}")
     for i, (p, j) in enumerate(rows):
-        y, t = 40 + 51 * i, .5 + i * 1.3
+        y, t = 38 + 50.5 * i, .5 + i * 1.3
         c.add(f'<g class="a" style="animation-delay:{t}s">', c.text(26, y, "GET", "m6", 12.5, AMBER), c.text(64, y, p, "m6", 12.5), "</g>")
         c.add(f'<g class="a" style="animation-delay:{t+.6}s">', c.text(396, y, "200", size=12, fill=GREEN, anchor="end"), c.text(64, y + 20, j, size=12, fill=MUTE), "</g>")
     c.save()
 
 
 def stack():
-    c = Card("03-stack", 236, "Stack: " + ", ".join(v["name"] for v in ICONS.values()), w=HALF)
+    c = Card("03-stack", 284, "Stack: " + ", ".join(v["name"] for v in ICONS.values()), w=HALF)
     c.css.append("@keyframes k{0%,14%,100%{transform:none}5%,8%{transform:translateY(4px)}}.k{animation:k 7s infinite}")
     step = (HALF - 40) / 4
     for i, v in enumerate(ICONS.values()):
-        x, y = 20 + step * (i % 4) + step / 2 - 19, 34 + 96 * (i // 4)
+        x, y = 20 + step * (i % 4) + step / 2 - 19, 26 + 85 * (i // 4)
         c.add(f'<rect x="{x:.1f}" y="{y+5}" width="38" height="38" rx="8" fill="#1B3528"/>'
               f'<g class="k" style="animation-delay:{.8+i*.25:.2f}s"><rect x="{x:.1f}" y="{y}" width="38" height="38" rx="8" fill="#2A5040"/>'
               f'<path transform="translate({x+11:.1f} {y+11}) scale(.667)" d="{v["path"]}" fill="{TEXT}"/></g>',
@@ -351,6 +352,22 @@ def projects():
         c.save()
 
 
+def org():
+    c = Card("13-turvonex", 164, "Turvonex, the organization I founded: backend systems, API architecture and developer tools.", bg=BG)
+    c.add(c.text(26, 66, "Turvonex", "d7", 18), c.text(26, 90, "The organization I founded, based in Dhaka.", size=12.5, fill=MUTE),
+          c.text(26, 113, "Now building BackStack", size=12, fill=AMBER))
+    hx, hy = 452, 82
+    for i, t in enumerate(["Backend systems", "API architecture", "Developer tools"]):
+        y = 38 + 44 * i
+        path = f"M{hx+20} {hy}C{hx+90} {hy} {hx+80} {y} {hx+150} {y}"
+        c.add(f'<path d="{path}" fill="none" stroke="#2C5742" stroke-width="1.5"/>')
+        if not STATIC:
+            c.add(f'<circle class="go" r="3.5" fill="{AMBER}"><animateMotion dur="3s" begin="{i*.6}s" repeatCount="indefinite" path="{path}"/></circle>')
+        c.add(f'<rect x="{hx+150}" y="{y-16}" width="222" height="32" rx="8" fill="#183026" stroke="#2C5742" stroke-width="1.5"/>', c.text(hx + 261, y + 4.5, t, "m6", 12, anchor="middle"))
+    c.add(f'<rect x="{hx-20}" y="{hy-20}" width="40" height="40" rx="10" fill="{GREEN}"/>', c.text(hx, hy + 7, "T", "d8", 19, BG, "middle"))
+    c.save()
+
+
 def links():
     for f, t in [("10-linkedin", "LinkedIn"), ("11-email", "Email me"), ("12-repos", "All repos")]:
         c = Card(f, 42, t, w=276, bg="#1F4734")
@@ -362,6 +379,6 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     data = load()
     s = {**data, **summary(data["days"])}
-    hero(s); about(); stack(); skyline(s); requests(s); languages(s); projects(); links()
+    hero(s); about(); stack(); skyline(s); requests(s); languages(s); projects(); org(); links()
     for p in sorted(OUT.glob("*.svg")):
         print(p.name, f"{p.stat().st_size/1024:.0f} KB")
