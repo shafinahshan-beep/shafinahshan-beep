@@ -364,9 +364,9 @@ def org():
 
 
 def links():
-    for f, t in [("10-linkedin", "LinkedIn"), ("11-email", "Email me"), ("12-repos", "All repos")]:
-        c = Card(f, 42, t, w=276, bg="#1F4734")
-        c.add(c.text(138, 26, t, "d7", 13, anchor="middle"))
+    for f, t in [("10-linkedin", "LinkedIn"), ("11-email", "Email me"), ("12-repos", "All repos"), ("14-portfolio", "Portfolio")]:
+        c = Card(f, 42, t, w=203, bg="#1F4734")
+        c.add(c.text(101.5, 26, t, "d7", 13, anchor="middle"))
         c.save()
 
 
