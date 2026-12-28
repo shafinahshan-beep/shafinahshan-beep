@@ -310,14 +310,21 @@ def languages(s):
     c.save()
 
 
-def projects():
-    c = Card("07-learning-engine", 186, "Learning Engine: turns long YouTube tutorials into courses of short lessons. TypeScript, Express, MongoDB, Redis, BullMQ, React.", bg=BG)
-    c.add(c.text(26, 42, "Learning Engine", "d7", 18), c.text(26, 65, "Turns long YouTube tutorials into courses of short lessons.", size=12.5, fill=MUTE))
-    steps, bw, gap = ["Video", "Transcript", "Plan", "Write", "Course"], 118, 54
-    y = 88
+def pipeline(name, title, line, steps, tech, label, status="", back=None):
+    """Wide project card: a dot travels through the steps. back=(from, to) draws a retry loop."""
+    c = Card(name, 198 if back else 186, label, bg=BG)
+    c.add(c.text(26, 42, title, "d7", 18), c.text(26, 65, line, size=12.5, fill=MUTE))
+    if status:
+        c.add(c.text(824, 41, status, size=12, fill=AMBER, anchor="end"))
+    bw, gap, y = 118, 54, 88
+    at = lambda i: 27 + i * (bw + gap)
     c.css.append("@keyframes s{0%,16%,100%{stroke:#2C5742}4%,10%{stroke:#FFB547}}.s{animation:s 6s infinite}")
+    if back:
+        x1, x2, yb = at(back[0]) + bw / 2, at(back[1]) + bw / 2, y + 36
+        c.add(f'<path d="M{x1} {yb}v7q0 8 -8 8H{x2+8}q-8 0 -8 -8v-5" fill="none" stroke="{AMBER}" stroke-width="1.5" stroke-dasharray="4 4"/>'
+              f'<path d="M{x2-4} {yb+7}l4 -5l4 5" fill="none" stroke="{AMBER}" stroke-width="1.5"/>')
     for i, t in enumerate(steps):
-        x = 27 + i * (bw + gap)
+        x = at(i)
         if i:
             c.add(f'<path d="M{x-gap} {y+18}h{gap}" stroke="#2C5742" stroke-width="1.5"/>')
         c.add(f'<rect class="s" style="animation-delay:{.4+i*1.0}s" x="{x}" y="{y}" width="{bw}" height="36" rx="8" fill="#183026" stroke="#2C5742" stroke-width="1.5"/>',
@@ -326,15 +333,22 @@ def projects():
             t0 = (.4 + i - .45) / 6
             c.add(f'<circle class="go" cy="{y+18}" r="3.5" fill="{AMBER}" opacity="0"><animate attributeName="cx" dur="6s" repeatCount="indefinite" keyTimes="0;{t0:.3f};{t0+.07:.3f};1" values="{x-gap};{x-gap};{x};{x}"/>'
                   f'<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;{t0:.3f};{t0+.07:.3f}" values="0;1;0"/></circle>')
-    c.add(c.text(26, 156, "TypeScript, Express, MongoDB, Redis, BullMQ, React", size=12, fill=GREEN))
+    c.add(c.text(26, 170 if back else 156, tech, size=12, fill=GREEN))
     c.save()
-    for f, title, l1, l2, foot in [
-        ("08-backstack", "BackStack", "A community where backend devs", "learn, solve and get reviewed.", "In development"),
-        ("09-cuet-grading", "CUET grading", "A grade tool built for", "CUET students.", "JavaScript")]:
-        c = Card(f, 134, f"{title}: {l1} {l2} {foot}.", w=HALF)
-        c.add(c.text(26, 40, title, "d7", 16), c.text(26, 65, l1, size=12.5, fill=MUTE), c.text(26, 84, l2, size=12.5, fill=MUTE),
-              c.text(26, 112, foot, size=12, fill=AMBER if "dev" in foot else GREEN))
-        c.save()
+
+
+def projects():
+    pipeline("07-learning-engine", "Learning Engine", "Turns long YouTube tutorials into courses of short lessons.",
+             ["Video", "Transcript", "Plan", "Write", "Course"], "TypeScript, Express, MongoDB, Redis, BullMQ, React",
+             "Learning Engine: turns long YouTube tutorials into courses of short lessons.")
+    pipeline("08-backstack", "BackStack", "Learn backend by building a real server, then test it from your own terminal.",
+             ["Lesson", "Your server", "Run checks", "Fix", "Pass"], "TypeScript, Next.js, Express, PostgreSQL, Drizzle",
+             "BackStack: learn backend by building a real server, then test it from your own terminal. In development.",
+             status="In development", back=(3, 2))
+    c = Card("09-cuet-grading", 78, "CUET grading: a grade tool built for CUET students. JavaScript.")
+    c.add(c.text(26, 35, "CUET grading", "d7", 15), c.text(26, 57, "A grade tool built for CUET students.", size=12.5, fill=MUTE),
+          c.text(824, 45, "JavaScript", size=12, fill=GREEN, anchor="end"))
+    c.save()
 
 
 def org():
